@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instagrammar</title>
+    <link rel="stylesheet" href="./fonts.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="app-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <defs>
+              <linearGradient id="igAppGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF375F" />
+                <stop offset="50%" stop-color="#FF9F0A" />
+                <stop offset="100%" stop-color="#AF52DE" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#igAppGrad)" />
+            <rect x="8.5" y="8.5" width="19" height="19" rx="5.5" stroke="#FFFFFF" stroke-width="2" />
+            <circle cx="23.2" cy="12.8" r="1.3" fill="#FFFFFF" />
+            <path d="M18 13.2v6.6m0 0-2.8-2.8m2.8 2.8 2.8-2.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Instagrammar</h1>
+          <span class="subtitle">Instagram Media Downloader</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          class="pill-btn update-pill"
+          id="instaloaderStatusBtn"
+          title="Click to check for instaloader updates"
+        >
+          <span class="status-dot checking" id="updaterDot"></span>
+          <span id="updaterText">Checking instaloader...</span>
+          <svg class="btn-icon spin-hover" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M16.5 10a6.5 6.5 0 1 1-1.7-4.4M16.5 3.5v3h-3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button type="button" class="pill-btn" id="openDownloadsBtn" title="Open Downloads folder">
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M2.5 5.8A1.8 1.8 0 0 1 4.3 4h3.5l1.5 1.8h6.4A1.8 1.8 0 0 1 17.5 7.6v6.6a1.8 1.8 0 0 1-1.8 1.8H4.3a1.8 1.8 0 0 1-1.8-1.8V5.8Z" stroke-linejoin="round" />
+          </svg>
+          <span>Downloads</span>
+        </button>
+
+        <button type="button" class="icon-only-btn" id="themeToggleBtn" title="Switch Light / Dark appearance" aria-label="Toggle theme">
+          <svg id="themeIconSun" class="btn-icon hidden" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="10" cy="10" r="3.5" />
+            <path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1" stroke-linecap="round" />
+          </svg>
+          <svg id="themeIconMoon" class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M15.8 12.6A6.2 6.2 0 0 1 7.4 4.2a6.4 6.4 0 1 0 8.4 8.4Z" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <form id="downloadForm" class="surface-card" novalidate>
+        <div class="field-section">
+          <label class="section-label" for="usernameInput">Account</label>
+          <div class="account-bar">
+            <div class="input-pill">
+              <span class="at-prefix" aria-hidden="true">@</span>
+              <input
+                type="text"
+                id="usernameInput"
+                placeholder="username or instagram.com/username"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+            </div>
+            <button type="button" class="btn btn-tinted" id="checkProfileBtn">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="9" r="5.5" />
+                <path d="m13.2 13.2 3.3 3.3" stroke-linecap="round" />
+              </svg>
+              <span>Check</span>
+            </button>
+          </div>
+
+          <div class="profile-chip hidden" id="profilePreview"></div>
+
+          <p class="path-caption" id="pathCaption">
+            Saves to <code id="downloadsPreviewPath">Downloads/&lt;username&gt;/</code> &middot; Auto-converts WebP to JPG
+          </p>
+        </div>
+
+        <div class="hairline"></div>
+
+        <div class="field-section">
+          <div class="section-label">What would you like to download?</div>
+
+          <div class="choice-grid" role="radiogroup" aria-label="Download media choice">
+            <label class="choice-card" data-choice="photos">
+              <input type="radio" name="mediaType" value="photos" />
+              <div class="choice-logo logo-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="3.5" />
+                  <circle cx="9" cy="9.5" r="1.4" fill="currentColor" stroke="none" />
+                  <path d="M5.5 17l4.2-4.2a1.2 1.2 0 0 1 1.7 0l2.3 2.3 1.8-1.8a1.2 1.2 0 0 1 1.7 0L19 15.1" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="choice-text">
+                <strong>Photos</strong>
+                <span>Images &amp; photo slides</span>
+              </div>
+              <span class="check-ring" aria-hidden="true"></span>
+            </label>
+
+            <label class="choice-card" data-choice="reels">
+              <input type="radio" name="mediaType" value="reels" />
+              <div class="choice-logo logo-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="3.5" />
+                  <path d="M4 9h16M9 4.5l2 4.5M14 4.5l2 4.5" stroke-linecap="round" />
+                  <path d="M10.4 11.8l4.4 2.4-4.4 2.4v-4.8Z" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div class="choice-text">
+                <strong>Reels</strong>
+                <span>Reels &amp; video posts</span>
+              </div>
+              <span class="check-ring" aria-hidden="true"></span>
+            </label>
+
+            <label class="choice-card selected" data-choice="both">
+              <input type="radio" name="mediaType" value="both" checked />
+              <div class="choice-logo logo-coral" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+                  <rect x="3" y="3.5" width="13" height="13" rx="3" />
+                  <path d="M16 8.5h2.5a2.5 2.5 0 0 1 2.5 2.5v7.5a2.5 2.5 0 0 1-2.5 2.5H11a2.5 2.5 0 0 1-2.5-2.5V16.5" stroke-linecap="round" />
+                  <path d="M8.5 8l3.5 2-3.5 2V8Z" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <div class="choice-text">
+                <strong>Both</strong>
+                <span>All photos &amp; reels</span>
+              </div>
+              <span class="check-ring" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+
+        <details class="options-disclosure">
+          <summary>
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M3.5 6h13M3.5 14h13" stroke-linecap="round" />
+              <circle cx="7.5" cy="6" r="1.8" fill="var(--card-bg)" />
+              <circle cx="12.5" cy="14" r="1.8" fill="var(--card-bg)" />
+            </svg>
+            <span>Options &amp; Session</span>
+          </summary>
+
+          <div class="options-grid">
+            <div class="opt-field">
+              <label for="maxItemsInput">Max items (blank = all)</label>
+              <input type="number" id="maxItemsInput" min="1" step="1" placeholder="All media" />
+            </div>
+
+            <div class="opt-field">
+              <label for="maxWorkersSelect">Parallel workers</label>
+              <select id="maxWorkersSelect">
+                <option value="2">2 parallel</option>
+                <option value="4">4 parallel</option>
+                <option value="6" selected>6 parallel (Fast)</option>
+                <option value="8">8 parallel</option>
+                <option value="12">12 parallel</option>
+              </select>
+            </div>
+
+            <div class="opt-field opt-full">
+              <label for="sessionSelect">Instagram session (optional)</label>
+              <select id="sessionSelect">
+                <option value="">Public access (no login)</option>
+              </select>
+            </div>
+
+            <div class="session-login-card opt-full">
+              <div class="session-login-head">
+                <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="4" y="8.5" width="12" height="8.5" rx="2.2" />
+                  <path d="M7 8.5V6.2a3 3 0 0 1 6 0v2.3" stroke-linecap="round" />
+                </svg>
+                <span>Sign into local Instaloader session</span>
+              </div>
+              <div class="session-fields">
+                <input type="text" id="loginUserInput" placeholder="Username" autocomplete="off" />
+                <input type="password" id="loginPassInput" placeholder="Password" autocomplete="off" />
+                <input type="text" id="login2faInput" placeholder="2FA code" class="hidden" autocomplete="off" />
+                <button type="button" class="btn btn-tinted btn-sm" id="loginSessionBtn">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M11.5 4.5h3.2A1.8 1.8 0 0 1 16.5 6.3v7.4a1.8 1.8 0 0 1-1.8 1.8h-3.2M8.5 13.5l3.5-3.5-3.5-3.5M12 10H3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span id="loginBtnText">Sign In</span>
+                </button>
+              </div>
+              <div class="login-msg" id="loginStatusMsg"></div>
+            </div>
+          </div>
+        </details>
+
+        <div class="inline-alert hidden" id="formError" role="alert"></div>
+
+        <div class="cta-row">
+          <button type="submit" class="btn btn-primary" id="startDownloadBtn">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M10 3.2v9.3m0 0-3.5-3.5M10 12.5l3.5-3.5M4 15.2a1.8 1.8 0 0 0 1.8 1.6h8.4a1.8 1.8 0 0 0 1.8-1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="startBtnText">Download Photos &amp; Reels</span>
+          </button>
+
+          <button type="button" class="btn btn-danger hidden" id="cancelDownloadBtn">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="10" cy="10" r="7" />
+              <rect x="7.5" y="7.5" width="5" height="5" rx="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Stop</span>
+          </button>
+        </div>
+      </form>
+
+      <section class="surface-card progress-card hidden" id="progressCard" aria-live="polite">
+        <div class="progress-top">
+          <div>
+            <div class="progress-title-row">
+              <span class="state-badge" id="jobStatusBadge">Queued</span>
+              <h2 id="jobTitle">@username</h2>
+            </div>
+            <p class="phase-caption" id="jobPhaseText">Preparing...</p>
+          </div>
+
+          <button type="button" class="btn btn-tinted btn-sm hidden" id="openAccountFolderBtn">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M2.5 5.8A1.8 1.8 0 0 1 4.3 4h3.5l1.5 1.8h6.4A1.8 1.8 0 0 1 17.5 7.6v6.6a1.8 1.8 0 0 1-1.8 1.8H4.3a1.8 1.8 0 0 1-1.8-1.8V5.8Z" stroke-linejoin="round" />
+            </svg>
+            <span>Open Folder</span>
+          </button>
+        </div>
+
+        <div class="progress-meta-row">
+          <span id="progressDetailText">0 / 0 posts</span>
+          <div class="progress-right-meta">
+            <span class="eta-text hidden" id="progressEtaText"></span>
+            <span class="pct-text" id="progressPercentText">0%</span>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-pill">
+            <strong id="statProcessed">0</strong>
+            <span>Scanned</span>
+          </div>
+          <div class="metric-pill">
+            <strong id="statDownloaded">0</strong>
+            <span>Saved</span>
+          </div>
+          <div class="metric-pill">
+            <strong id="statConverted">0</strong>
+            <span>WebP &rarr; JPG</span>
+          </div>
+          <div class="metric-pill">
+            <strong id="statSkipped">0</strong>
+            <span>Skipped</span>
+          </div>
+        </div>
+
+        <div class="inline-alert hidden" id="jobErrorBanner" role="alert"></div>
+
+        <div class="files-header">
+          <div class="segmented-filter" id="fileFilterTabs">
+            <button type="button" class="seg-btn active" data-filter="all">All</button>
+            <button type="button" class="seg-btn" data-filter="photo">Photos</button>
+            <button type="button" class="seg-btn" data-filter="reel">Reels</button>
+            <button type="button" class="seg-btn" data-filter="webp">Converted</button>
+          </div>
+          <button type="button" class="link-btn" id="toggleLogsBtn">Show Log</button>
+        </div>
+
+        <div class="files-list" id="filesList">
+          <div class="empty-msg">Saved media files will appear here.</div>
+        </div>
+
+        <div class="logs-box hidden" id="logsBox">
+          <div class="logs-list" id="logsList"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+      <div class="modal-sheet">
+        <div class="modal-bar">
+          <code id="previewModalTitle"></code>
+          <button type="button" class="btn btn-tinted btn-sm" id="closeModalBtn">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M5.5 5.5 14.5 14.5M14.5 5.5l-9 9" stroke-linecap="round" />
+            </svg>
+            <span>Done</span>
+          </button>
+        </div>
+        <div class="modal-stage" id="previewModalBody"></div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

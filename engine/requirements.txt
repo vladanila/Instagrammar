@@ -1,0 +1,2 @@
+instaloader>=4.16
+Pillow>=10.0
