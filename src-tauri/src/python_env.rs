@@ -25,6 +25,7 @@ pub fn resolve_engine_dir(app: &AppHandle) -> Result<PathBuf, String> {
 
     if let Ok(res_dir) = app.path().resource_dir() {
         candidates.push(res_dir.join("engine"));
+        candidates.push(res_dir.join("_up_").join("engine"));
         candidates.push(res_dir);
     }
 

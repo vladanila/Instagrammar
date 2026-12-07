@@ -37,7 +37,10 @@
       "icons/icon.png"
     ],
     "resources": [
-      "../engine/*"
+      "../engine/downloader.py",
+      "../engine/requirements.txt",
+      "../engine/utils.py",
+      "../engine/worker.py"
     ]
   }
 }
